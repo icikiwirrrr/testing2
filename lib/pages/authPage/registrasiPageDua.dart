@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:testing/widgets/button.dart';
 import 'package:testing/widgets/inputForm.dart';
 
@@ -9,6 +10,17 @@ class RegistrasiPageDua extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Map<String, dynamic> args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+    TextEditingController passwordController = TextEditingController();
+    TextEditingController konfirmPasswordController = TextEditingController();
+
+    bool isComplete() {
+      return passwordController.text.isNotEmpty &&
+          konfirmPasswordController.text.isNotEmpty;
+    }
+
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -47,7 +59,7 @@ class RegistrasiPageDua extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10.h),
-              InputPassword(controller: TextEditingController()),
+              InputPassword(controller: passwordController),
               SizedBox(height: 20.h),
               Text(
                 'Konfirmasi Password',
@@ -58,7 +70,7 @@ class RegistrasiPageDua extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10.h),
-              InputPassword(controller: TextEditingController()),
+              InputPassword(controller: konfirmPasswordController),
 
               SizedBox(height: 40.h),
               LongButton(
@@ -66,7 +78,53 @@ class RegistrasiPageDua extends StatelessWidget {
                 color: '007B29',
                 colorText: 'FFFFFF',
                 onPressed: () {
-                  Navigator.pushNamed(context, '/navbar');
+                  if (!isComplete()) {
+                    Fluttertoast.showToast(
+                      msg: "Data belum lengkap",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: Colors.red,
+                      textColor: Colors.white,
+                      fontSize: 16.0,
+                      fontAsset: 'assets/fonts/Montserrat-Medium.ttf',
+                    );
+                  } else if (passwordController.text.length < 8) {
+                    Fluttertoast.showToast(
+                      msg: "Password minimal 8 karakter",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: Colors.red,
+                      textColor: Colors.white,
+                      fontSize: 16.0,
+                      fontAsset: 'assets/fonts/Montserrat-Medium.ttf',
+                    );
+                  } else if (passwordController.text !=
+                      konfirmPasswordController.text) {
+                    Fluttertoast.showToast(
+                      msg: "Password tidak sama",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: Colors.red,
+                      textColor: Colors.white,
+                      fontSize: 16.0,
+                      fontAsset: 'assets/fonts/Montserrat-Medium.ttf',
+                    );
+                  } else {
+                    Navigator.pushNamed(
+                      context,
+                      '/registrasiPageTiga',
+                      arguments: {
+                        'email': args['email'],
+                        'telepon': args['telepon'],
+                        'namaLengkap': args['namaLengkap'],
+                        'idKecamatan': args['idKecamatan'],
+                        'password': passwordController.text,
+                      },
+                    );
+                  }
                 },
               ),
             ],

@@ -79,7 +79,7 @@ class FloatingNavBar extends StatelessWidget {
                       color:
                           isSelected
                               ? Colors.white
-                              : (inactiveColor ?? Colors.grey[600]),
+                              : (inactiveColor ?? Colors.black45),
                       size: 30,
                     ),
                   ),
