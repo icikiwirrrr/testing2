@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:testing/config.dart';
 import 'package:testing/pages/articlePage/listArticlePage.dart';
@@ -20,7 +21,6 @@ class Navbar extends StatefulWidget {
 class _NavbarState extends State<Navbar> {
   int _currentIndex = 0;
 
-  // List halaman sesuai dengan navbar
   final List<Widget> _pages = [
     HomePage(),
     EcommercePage(),
@@ -30,24 +30,38 @@ class _NavbarState extends State<Navbar> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _currentIndex = 0;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments != null && arguments is int) {
+      setState(() {
+        _currentIndex = arguments.clamp(0, _pages.length - 1);
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset:
-          false, // Mencegah layout berubah saat keyboard muncul
-      extendBody: true,
-      body: Stack(
-        children: [
-          // Pages content
-          IndexedStack(index: _currentIndex, children: _pages),
-          // Floating navbar overlay
-          Positioned(
-            left: 20.w,
-            right: 20.w,
-            bottom:
-                MediaQuery.of(context).viewInsets.bottom > 0
-                    ? 40.h + MediaQuery.of(context).viewInsets.bottom
-                    : 40.h, // Menyesuaikan posisi navbar saat keyboard muncul
-            child: FloatingNavBar(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.white, // Putih untuk kontras
+        statusBarIconBrightness: Brightness.dark, // Ikon gelap untuk Android
+        statusBarBrightness: Brightness.light, // Ikon gelap untuk iOS
+        systemStatusBarContrastEnforced: false,
+      ),
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        extendBody: true,
+        body: Stack(
+          children: [
+            IndexedStack(index: _currentIndex, children: _pages),
+            FloatingNavBar(
               currentIndex: _currentIndex,
               onTap: (index) {
                 setState(() {
@@ -57,10 +71,10 @@ class _NavbarState extends State<Navbar> {
               items: NavBarConfig.mainNavItems,
               activeColor: Color(0xFF007B29),
               backgroundColor: Colors.white,
-              bottomMargin: 16, // Margin diatur oleh Positioned
+              bottomMargin: 16.h,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

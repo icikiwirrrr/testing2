@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:testing/providers/ecommerce_provider.dart';
-import 'category_item.dart';
+import 'package:testing/providers/ecommerceProvider.dart';
+import 'categoryItem.dart';
 
 class CategoriesSection extends StatelessWidget {
   const CategoriesSection({super.key});

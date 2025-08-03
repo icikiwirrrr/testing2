@@ -16,7 +16,7 @@ class HomePage extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-              bottom: MediaQuery.of(context).size.height * 0.16,
+              bottom: MediaQuery.of(context).size.height * 0.15,
               right: 10.w,
               child: FloatingActionButton(
                 shape: const CircleBorder(

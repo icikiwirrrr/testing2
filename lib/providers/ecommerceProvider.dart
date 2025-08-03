@@ -67,56 +67,56 @@ class EcommerceProvider extends ChangeNotifier {
       name: 'Benih Pakchoy F1',
       price: 'Rp. 13.000',
       imageAsset: 'assets/images/pakchoy.png',
-      description: 'Stok: 25 Terjual',
+      description: 'Lokasi: Kabupaten Bogor',
       isHot: false,
     ),
     Product(
       name: 'Benih Bibit Cabai 50 Biji',
       price: 'Rp. 13.000',
       imageAsset: 'assets/images/cabai.png',
-      description: 'Stok: 25 Terjual',
+      description: 'Lokasi: Kabupaten Bandung',
       isHot: false,
     ),
     Product(
       name: 'Benih Tomat Bareto F1',
       price: 'Rp. 25.000',
       imageAsset: 'assets/images/tomat.png',
-      description: 'Stok: 25 Terjual',
+      description: 'Lokasi: Kabupaten Malang',
       isHot: false,
     ),
     Product(
       name: 'Benih Bibit Timun F1',
       price: 'Rp. 18.000',
       imageAsset: 'assets/images/timun.png',
-      description: 'Stok: 25 Terjual',
+      description: 'Lokasi: Kabupaten Sukabumi',
       isHot: false,
     ),
     Product(
       name: 'Benih Bayam Merah',
       price: 'Rp. 15.000',
       imageAsset: 'assets/images/pakchoy.png',
-      description: 'Stok: 20 Terjual',
+      description: 'Lokasi: Kabupaten Tangerang',
       isHot: false,
     ),
     Product(
       name: 'Benih Kolplay F1',
       price: 'Rp. 20.000',
       imageAsset: 'assets/images/pakchoy.png',
-      description: 'Stok: 30 Terjual',
+      description: 'Lokasi: Kabupaten Semarang',
       isHot: false,
     ),
     Product(
       name: 'Benih Terong Ungu',
       price: 'Rp. 17.000',
       imageAsset: 'assets/images/pakchoy.png',
-      description: 'Stok: 15 Terjual',
+      description: 'Lokasi: Kabupaten Yogyakarta',
       isHot: false,
     ),
     Product(
       name: 'Benih Selada Hidroponik',
       price: 'Rp. 22.000',
       imageAsset: 'assets/images/pakchoy.png',
-      description: 'Stok: 40 Terjual',
+      description: 'Lokasi: Kabupaten Surabaya',
       isHot: false,
     ),
   ];
@@ -131,17 +131,11 @@ class EcommerceProvider extends ChangeNotifier {
 
   void sortProducts(String sortBy) {
     switch (sortBy) {
-      case 'price_low':
+      case 'price':
         products.sort((a, b) => int.parse(a.price.replaceAll(RegExp(r'[^\d]'), '')).compareTo(int.parse(b.price.replaceAll(RegExp(r'[^\d]'), ''))));
         break;
-      case 'price_high':
-        products.sort((a, b) => int.parse(b.price.replaceAll(RegExp(r'[^\d]'), '')).compareTo(int.parse(a.price.replaceAll(RegExp(r'[^\d]'), ''))));
-        break;
-      case 'name_az':
+      case 'name':
         products.sort((a, b) => a.name.compareTo(b.name));
-        break;
-      case 'name_za':
-        products.sort((a, b) => b.name.compareTo(a.name));
         break;
     }
     notifyListeners();

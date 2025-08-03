@@ -1,10 +1,59 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:testing/pages/profilePage/widgets/profileHeader.dart';
+import 'package:testing/pages/profilePage/widgets/profileMenuList.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text('Profile Page')));
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: const Color(0xFFFAFAFA), // Sama dengan header EcommercePage
+      statusBarIconBrightness: Brightness.dark, // Ikon gelap untuk Android
+      statusBarBrightness: Brightness.light, // Ikon gelap untuk iOS
+      systemStatusBarContrastEnforced: false,
+    ));
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAFAFA), // Sama dengan EcommercePage
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              color: const Color(0xFFFAFAFA), // Header seperti EcommercePage
+              padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 16.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Profile',
+                    style: TextStyle(
+                      fontFamily: 'Montserrat',
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 80.h),
+                child: Column(
+                  children: [
+                    const ProfileHeader(),
+                    SizedBox(height: 24.h),
+                    const ProfileMenuList(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
