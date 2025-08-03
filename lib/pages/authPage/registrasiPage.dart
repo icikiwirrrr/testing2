@@ -12,6 +12,10 @@ class RegistrasiPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    TextEditingController emailController = TextEditingController();
+    TextEditingController teleponController = TextEditingController();
+    TextEditingController namaLengkapController = TextEditingController();
+
     var index = 0;
 
     Future<bool> _onWillPop() async {
@@ -37,6 +41,12 @@ class RegistrasiPage extends StatelessWidget {
         SystemNavigator.pop();
         return true;
       }
+    }
+
+    bool isComplete() {
+      return emailController.text.isNotEmpty &&
+          teleponController.text.isNotEmpty &&
+          namaLengkapController.text.isNotEmpty;
     }
 
     // ignore: deprecated_member_use
@@ -86,7 +96,7 @@ class RegistrasiPage extends StatelessWidget {
                 InputFormWithHintText(
                   type: TextInputType.text,
                   text: 'Masukkan Nama Lengkap',
-                  controller: TextEditingController(),
+                  controller: namaLengkapController,
                 ),
                 SizedBox(height: 20.h),
                 Text(
@@ -101,7 +111,7 @@ class RegistrasiPage extends StatelessWidget {
                 InputFormWithHintText(
                   type: TextInputType.emailAddress,
                   text: 'Masukkan Email',
-                  controller: TextEditingController(),
+                  controller: emailController,
                 ),
                 SizedBox(height: 20.h),
                 Text(
@@ -116,7 +126,7 @@ class RegistrasiPage extends StatelessWidget {
                 InputFormWithHintText(
                   type: TextInputType.emailAddress,
                   text: 'Masukkan Nomor Telepon',
-                  controller: TextEditingController(),
+                  controller: teleponController,
                 ),
                 SizedBox(height: 40.h),
                 LongButton(
@@ -124,7 +134,28 @@ class RegistrasiPage extends StatelessWidget {
                   color: '007B29',
                   colorText: 'FFFFFF',
                   onPressed: () {
-                    Navigator.pushNamed(context, '/registrasiPageSatu');
+                    if (!isComplete()) {
+                      Fluttertoast.showToast(
+                        msg: "Data belum lengkap",
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.BOTTOM,
+                        timeInSecForIosWeb: 1,
+                        backgroundColor: Colors.red,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                        fontAsset: 'assets/fonts/Montserrat-Medium.ttf',
+                      );
+                    } else {
+                      Navigator.pushNamed(
+                        context,
+                        '/registrasiPageSatu',
+                        arguments: {
+                          'email': emailController.text,
+                          'telepon': teleponController.text,
+                          'namaLengkap': namaLengkapController.text,
+                        },
+                      );
+                    }
                   },
                 ),
                 Row(
@@ -141,7 +172,7 @@ class RegistrasiPage extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, '/loginPage');
+                        Navigator.pushReplacementNamed(context, '/loginPage');
                       },
                       child: const Text(
                         'Masuk',

@@ -59,7 +59,7 @@ class FloatingNavBar extends StatelessWidget {
             int index = entry.key;
             NavBarItem item = entry.value;
             bool isSelected = currentIndex == index;
-
+            
             return GestureDetector(
               onTap: () => onTap(index),
               child: AnimatedContainer(

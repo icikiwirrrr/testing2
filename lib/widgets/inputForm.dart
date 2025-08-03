@@ -53,12 +53,13 @@ class InputFormWithHintTextMaxlines extends StatelessWidget {
     required this.type,
     required this.text,
     required this.controller,
-    this.maxlines, required bool enabled,
+    this.maxlines,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      // ignore: unnecessary_null_in_if_null_operators
       maxLines: maxlines ?? null,
       controller: controller,
       enableSuggestions: true,
