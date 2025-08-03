@@ -17,8 +17,7 @@ class ChatbotPage extends StatefulWidget {
 class _ChatbotPageState extends State<ChatbotPage> {
   final TextEditingController pertanyaanController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  final ChatbotProvider chatbotProvider = ChatbotProvider();
-
+  // final ChatbotProvider chatbotProvider = ChatbotProvider();
   @override
   void initState() {
     super.initState();
@@ -117,12 +116,13 @@ class _ChatbotPageState extends State<ChatbotPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Belum ada percakapan',
+                            'Konsultasikan apa saja soal\nkebunmu di sini',
+                            textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 16,
+                              color: Color(0xFF007B29),
+                              fontSize: 20,
                               fontFamily: 'Montserrat',
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -218,7 +218,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                             text: "Masukan pertanyaan",
                             controller: pertanyaanController,
                             // Disable input saat loading
-                            enabled: !chatbotProvider.isLoading,
+                            // enabled: !chatbotProvider.isLoading,
                           ),
                         ),
                         const SizedBox(width: 10),
