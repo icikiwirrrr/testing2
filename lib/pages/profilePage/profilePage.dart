@@ -9,12 +9,16 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: const Color(0xFFFAFAFA), // Sama dengan header EcommercePage
-      statusBarIconBrightness: Brightness.dark, // Ikon gelap untuk Android
-      statusBarBrightness: Brightness.light, // Ikon gelap untuk iOS
-      systemStatusBarContrastEnforced: false,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: const Color(
+          0xFFFAFAFA,
+        ), // Sama dengan header EcommercePage
+        statusBarIconBrightness: Brightness.dark, // Ikon gelap untuk Android
+        statusBarBrightness: Brightness.light, // Ikon gelap untuk iOS
+        systemStatusBarContrastEnforced: false,
+      ),
+    );
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA), // Sama dengan EcommercePage

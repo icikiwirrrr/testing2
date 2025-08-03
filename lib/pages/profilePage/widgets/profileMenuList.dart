@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:testing/pages/profilePage/widgets/profileMenuItem';
+import 'package:testing/pages/storePage/storePage.dart';
 
 class ProfileMenuList extends StatelessWidget {
   const ProfileMenuList({super.key});
@@ -17,7 +18,7 @@ class ProfileMenuList extends StatelessWidget {
             print('Edit Profile tapped');
           },
         ),
-        SizedBox(height: 8.h), // Kurangi dari 16.h ke 8.h
+        SizedBox(height: 8.h),
         ProfileMenuItem(
           icon: Icons.key_outlined,
           title: 'Ganti Password',
@@ -26,7 +27,7 @@ class ProfileMenuList extends StatelessWidget {
             print('Ganti Password tapped');
           },
         ),
-        SizedBox(height: 8.h), // Kurangi dari 16.h ke 8.h
+        SizedBox(height: 8.h),
         ProfileMenuItem(
           icon: Icons.location_on_outlined,
           title: 'Alamat',
@@ -35,16 +36,20 @@ class ProfileMenuList extends StatelessWidget {
             print('Alamat tapped');
           },
         ),
-        SizedBox(height: 8.h), // Kurangi dari 16.h ke 8.h
+        SizedBox(height: 8.h),
         ProfileMenuItem(
           icon: Icons.store_outlined,
           title: 'Toko',
           iconColor: const Color(0xFF2E7D32),
           onTap: () {
-            print('Toko tapped');
+            print('Navigating to StorePage');
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const StorePage()),
+            );
           },
         ),
-        SizedBox(height: 16.h), // Kurangi dari 32.h ke 16.h
+        SizedBox(height: 16.h),
         ProfileMenuItem(
           icon: Icons.logout,
           title: 'Logout',
@@ -55,7 +60,7 @@ class ProfileMenuList extends StatelessWidget {
             _showLogoutDialog(context);
           },
         ),
-        SizedBox(height: 0.h), // Hapus 20.h untuk menghemat ruang
+        SizedBox(height: 0.h),
       ],
     );
   }
@@ -69,7 +74,7 @@ class ProfileMenuList extends StatelessWidget {
             'Logout',
             style: TextStyle(
               fontFamily: 'Montserrat',
-              fontSize: 16.sp, // Kurangi dari 18.sp ke 16.sp
+              fontSize: 16.sp,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -77,7 +82,7 @@ class ProfileMenuList extends StatelessWidget {
             'Apakah Anda yakin ingin keluar?',
             style: TextStyle(
               fontFamily: 'Montserrat',
-              fontSize: 14.sp, // Kurangi dari 16.sp ke 14.sp
+              fontSize: 14.sp,
             ),
           ),
           actions: [
@@ -89,7 +94,7 @@ class ProfileMenuList extends StatelessWidget {
                 'Batal',
                 style: TextStyle(
                   fontFamily: 'Montserrat',
-                  fontSize: 12.sp, // Kurangi dari 14.sp ke 12.sp
+                  fontSize: 12.sp,
                   color: Colors.grey,
                 ),
               ),
@@ -103,7 +108,7 @@ class ProfileMenuList extends StatelessWidget {
                 'Logout',
                 style: TextStyle(
                   fontFamily: 'Montserrat',
-                  fontSize: 12.sp, // Kurangi dari 14.sp ke 12.sp
+                  fontSize: 12.sp,
                   color: Colors.red,
                 ),
               ),
