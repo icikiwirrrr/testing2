@@ -21,13 +21,14 @@ class Navbar extends StatefulWidget {
 
 class _NavbarState extends State<Navbar> {
   int _currentIndex = 0;
-  var index = 0;
+  int index = 0; // Changed from var to int for clarity
 
   Future<bool> _onWillPop() async {
     if (_currentIndex != 0) {
       setState(() {
-        _currentIndex == 0;
+        _currentIndex = 0; // Fixed: was using == instead of =
       });
+      return false; // Don't exit the app, just navigate to home
     } else {
       if (index == 0) {
         Fluttertoast.showToast(
@@ -35,15 +36,19 @@ class _NavbarState extends State<Navbar> {
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.CENTER,
           timeInSecForIosWeb: 1,
-          backgroundColor: Color(0xFF828282).withOpacity(0.8),
+          backgroundColor: const Color(0xFF828282).withOpacity(0.8), // Added const
           textColor: Colors.white,
           fontSize: 16.0,
-          fontAsset: 'assets/fonts/Montserrat-Medium.ttf',
+          // fontAsset: 'assets/fonts/Montserrat-Medium.ttf', // Removed - use fontFamily instead if needed
         );
         index++;
 
         Future.delayed(const Duration(seconds: 5), () {
-          index = 0;
+          if (mounted) { // Check if widget is still mounted
+            setState(() {
+              index = 0;
+            });
+          }
         });
 
         return false;
@@ -52,15 +57,14 @@ class _NavbarState extends State<Navbar> {
         return true;
       }
     }
-    return true;
   }
 
   final List<Widget> _pages = [
-    HomePage(),
-    EcommercePage(),
-    ListContentPage(),
-    ListCommunityPage(),
-    ProfilePage(),
+    const HomePage(), // Added const for better performance
+    const EcommercePage(),
+    const ListContentPage(),
+    const ListCommunityPage(),
+    const ProfilePage(),
   ];
 
   @override
@@ -89,29 +93,38 @@ class _NavbarState extends State<Navbar> {
         statusBarBrightness: Brightness.light, // Ikon gelap untuk iOS
         systemStatusBarContrastEnforced: false,
       ),
-      child:  WillPopScope(
-      onWillPop: _onWillPop,
-      child: Scaffold(
-        // extendBody penting untuk membuat navbar float
-        extendBody: true,
-        body: Stack(
-          children: [
-            // Pages content
-            IndexedStack(index: _currentIndex, children: _pages),
-            // Floating navbar overlay
-            FloatingNavBar(
-              currentIndex: _currentIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-              items: NavBarConfig.mainNavItems,
-              activeColor: Color(0xFF007B29),
-              backgroundColor: Colors.white,
-              bottomMargin: 30.h,
-            ),
-          ],
+      child: PopScope( // Changed from deprecated WillPopScope to PopScope
+        canPop: false,
+        onPopInvoked: (didPop) async {
+          if (!didPop) {
+            final shouldPop = await _onWillPop();
+            if (shouldPop && context.mounted) {
+              SystemNavigator.pop();
+            }
+          }
+        },
+        child: Scaffold(
+          // extendBody penting untuk membuat navbar float
+          extendBody: true,
+          body: Stack(
+            children: [
+              // Pages content
+              IndexedStack(index: _currentIndex, children: _pages),
+              // Floating navbar overlay
+              FloatingNavBar(
+                currentIndex: _currentIndex,
+                onTap: (index) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                },
+                items: NavBarConfig.mainNavItems,
+                activeColor: const Color(0xFF007B29), // Added const
+                backgroundColor: Colors.white,
+                bottomMargin: 30.h,
+              ),
+            ],
+          ),
         ),
       ),
     );
