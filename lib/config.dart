@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:testing/widgets/roundedNavbar.dart';
 
 class ApiConfig {
-  static const String baseUrl = '';
-}
-
-class GeminiApiKey{
-  static const String apiKey = 'AIzaSyBs4oYKk64AyQsNEF4aZ4Fa1ElYgQPq6k0';
+  static const String baseUrl =
+      'https://78c3036ded1f.ngrok-free.app/bangunKebun';
 }
 
 class NavBarConfig {
@@ -38,6 +35,6 @@ class NavBarConfig {
     ),
   ];
 
-  static const Color primaryColor = Colors.green;
+  static const Color primaryColor = Color(0xFF007B29);
   static final Color inactiveColor = Colors.grey[600]!;
 }

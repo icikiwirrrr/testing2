@@ -20,8 +20,8 @@ class YesNoDialog extends StatelessWidget {
       title: Text(title),
       content: Text(content),
       actions: [
-        TextButton(child: const Text('Yes'), onPressed: onYes),
-        TextButton(child: const Text('No'), onPressed: onNo),
+        TextButton(onPressed: onYes, child: const Text('Yes')),
+        TextButton(onPressed: onNo, child: const Text('No')),
       ],
     );
   }
@@ -44,7 +44,7 @@ class YesDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(title),
       content: Text(content),
-      actions: [TextButton(child: const Text('Ok'), onPressed: onYes)],
+      actions: [TextButton(onPressed: onYes, child: const Text('Ok'))],
     );
   }
 }
