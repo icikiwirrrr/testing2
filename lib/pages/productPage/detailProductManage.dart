@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:testing/models/product.dart';
 import 'package:testing/pages/productPage/editProductPage.dart';
-import 'package:testing/providers/ecommerceProvider.dart';
+import 'package:testing/providers/productProvider.dart';
 
 class ManageProductDetailPage extends StatefulWidget {
   final Product product;
@@ -23,23 +23,19 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
   @override
   void initState() {
     super.initState();
-    _imageAssets.add(widget.product.imageAsset);
-    _imageAssets.addAll([
-      'assets/images/pakchoy.png',
-      'assets/images/cabai.png',
-    ]);
+    if (widget.product.imageAsset.isNotEmpty) {
+      _imageAssets.add(widget.product.imageAsset);
+    }
     _setDurabilityStatus();
   }
 
   void _setDurabilityStatus() {
-    if (widget.product.name.contains('Bibit') ||
-        widget.product.name.contains('Benih')) {
-      _durabilityStatus = 'Tidak cepat basi';
-    } else if (widget.product.name.contains('Tomat') ||
-       widget.product.name.contains('Timun')) {
-      _durabilityStatus = 'Cepat basi';
-    } else if (widget.product.name.contains('Pakchoy')) {
-      _durabilityStatus = 'Pecah belah';
+    if (widget.product.idStatusKetahanan == 1) {
+      _durabilityStatus = 'Tahan Lama';
+    } else if (widget.product.idStatusKetahanan == 2) {
+      _durabilityStatus = 'Tidak Tahan Lama';
+    } else if (widget.product.idStatusKetahanan == 3) {
+      _durabilityStatus = 'Pecah Belah';
     }
   }
 
@@ -55,7 +51,19 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
             child: const Text('Batal'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () async {
+              try {
+                await Provider.of<ProductProvider>(context, listen: false)
+                    .deleteProduct(int.parse(widget.product.id));
+                Navigator.pop(context);
+                Navigator.pop(context);
+              } catch (e) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Gagal menghapus produk: $e')),
+                );
+                Navigator.pop(context);
+              }
+            },
             child: const Text(
               'Hapus',
               style: TextStyle(color: Colors.red),
@@ -123,11 +131,12 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
                                   bottom: Radius.circular(12),
                                 ),
                               ),
-                              child: Image.asset(
+                              child: Image.network(
                                 imagePath,
                                 fit: BoxFit.cover,
                                 width: double.infinity,
                                 alignment: Alignment.topCenter,
+                                errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
                               ),
                             );
                           },
@@ -197,7 +206,7 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Rp. ${widget.product.price.replaceAll(RegExp(r'[^\d]'), '')}',
+                    'Rp ${widget.product.price}',
                     style: const TextStyle(
                       fontFamily: 'Montserrat',
                       fontSize: 22,
@@ -240,13 +249,9 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Jenis Produk: ${widget.product.name.contains('Bibit') || widget.product.name.contains('Benih') ? 'Bibit & Benih' : 'Olahan Kebun'}\n'
+                    'Jenis Produk: ${_productTypes[widget.product.idJenisProduk - 1]}\n'
                     'Ketahanan: $_durabilityStatus\n\n'
-                    'BENIH TOMAT BARETO 150S (Bentuk buah bulat berlekuk)\n'
-                    '• PANEN: Umur 85-90 Hari Setelah Tanam\n'
-                    '• BOBOT PER BUAH: 120-140/g\n'
-                    '• DAYA SIMPAN: 7 – 9 hari\n'
-                    'Netto : Isi 150 benih',
+                    '${widget.product.description}',
                     style: const TextStyle(
                       fontFamily: 'Montserrat',
                       fontSize: 14,
@@ -311,4 +316,15 @@ class _ManageProductDetailPageState extends State<ManageProductDetailPage> {
       ),
     );
   }
+
+  final List<String> _productTypes = [
+    'Hasil Panen',
+    'Olahan Kebun',
+    'Bibit & Benih',
+    'Bibit & Pakan Hewan',
+    'Pupuk',
+    'Perlengkapan',
+    'Peralatan IoT',
+    'Paket Kebun',
+  ];
 }

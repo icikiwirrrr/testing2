@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'package:testing/pages/productPage/widgets/dropdownWidget.dart';
 import 'package:testing/pages/productPage/widgets/formField.dart';
 import 'package:testing/pages/productPage/widgets/imagePickerDialog.dart';
 import 'package:testing/pages/productPage/widgets/imageSection.dart';
+import 'package:testing/providers/productProvider.dart';
 import 'dart:io';
 
 class AddProductPage extends StatefulWidget {
@@ -43,6 +45,23 @@ class _AddProductPageState extends State<AddProductPage> {
     'Pecah Belah',
   ];
 
+  final Map<String, int> _productTypeMap = {
+    'Hasil Panen': 1,
+    'Olahan Kebun': 2,
+    'Bibit & Benih': 3,
+    'Bibit & Pakan Hewan': 4,
+    'Pupuk': 5,
+    'Perlengkapan': 6,
+    'Peralatan IoT': 7,
+    'Paket Kebun': 8,
+  };
+
+  final Map<String, int> _durabilityTypeMap = {
+    'Tahan Lama': 1,
+    'Tidak Tahan Lama': 2,
+    'Pecah Belah': 3,
+  };
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -51,8 +70,6 @@ class _AddProductPageState extends State<AddProductPage> {
     _descriptionController.dispose();
     super.dispose();
   }
-
-  // Image picker akan otomatis handle permissions
 
   Future<void> _pickImage() async {
     if (_selectedImages.length >= 3) {
@@ -88,7 +105,6 @@ class _AddProductPageState extends State<AddProductPage> {
         
         final File imageFile = File(image.path);
         
-        // Verifikasi file ada dan bisa dibaca
         if (await imageFile.exists()) {
           final int fileSize = await imageFile.length();
           print('Ukuran file: $fileSize bytes');
@@ -172,7 +188,6 @@ class _AddProductPageState extends State<AddProductPage> {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              // Arahkan user untuk buka settings manual
             },
             child: const Text('Buka Pengaturan'),
           ),
@@ -181,7 +196,7 @@ class _AddProductPageState extends State<AddProductPage> {
     );
   }
 
-  void _saveProduct() {
+  void _saveProduct() async {
     if (_formKey.currentState!.validate()) {
       if (_selectedImages.isEmpty) {
         _showSnackBar('Pilih minimal 1 gambar produk');
@@ -197,22 +212,33 @@ class _AddProductPageState extends State<AddProductPage> {
         _showSnackBar('Pilih jenis ketahanan');
         return;
       }
-      
-      // TODO: Implement save product logic
-      print('Product Name: ${_nameController.text}');
-      print('Price: ${_priceController.text}');
-      print('Stock: ${_stockController.text}');
-      print('Product Type: $_selectedProductType');
-      print('Durability Type: $_selectedDurabilityType');
-      print('Description: ${_descriptionController.text}');
-      print('Images: ${_selectedImages.length}');
-      
-      _showSnackBar('Produk berhasil ditambahkan');
-      
-      // Navigate back after short delay
-      Future.delayed(const Duration(seconds: 1), () {
+
+      try {
+        List<String> imagePaths = [];
+        for (var image in _selectedImages) {
+          final imageUrl = await Provider.of<ProductProvider>(context, listen: false)
+              .uploadImageToCloudinary(image);
+          if (imageUrl != null) {
+            imagePaths.add(imageUrl);
+          }
+        }
+
+        await Provider.of<ProductProvider>(context, listen: false).addProduct(
+          name: _nameController.text,
+          price: double.parse(_priceController.text),
+          stock: int.parse(_stockController.text),
+          description: _descriptionController.text,
+          idJenisProduk: _productTypeMap[_selectedProductType!]!,
+          idStatusKetahanan: _durabilityTypeMap[_selectedDurabilityType!]!,
+          imagePaths: imagePaths,
+          idUser: 1, // Ganti dengan ID pengguna dari autentikasi
+        );
+
+        _showSnackBar('Produk berhasil ditambahkan');
         Navigator.pop(context);
-      });
+      } catch (e) {
+        _showSnackBar('Gagal menambahkan produk: $e');
+      }
     }
   }
 
@@ -250,7 +276,6 @@ class _AddProductPageState extends State<AddProductPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Nama Produk
               _buildSectionTitle('Nama Produk'),
               const SizedBox(height: 8),
               CustomFormField(
@@ -266,7 +291,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Gambar Produk
               _buildSectionTitle('Gambar Produk (Minimal 1, Maksimal 3)'),
               const SizedBox(height: 8),
               ImageSectionWidget(
@@ -277,7 +301,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Harga
               _buildSectionTitle('Harga'),
               const SizedBox(height: 8),
               CustomFormField(
@@ -289,7 +312,7 @@ class _AddProductPageState extends State<AddProductPage> {
                   if (value == null || value.isEmpty) {
                     return 'Harga tidak boleh kosong';
                   }
-                  if (int.tryParse(value) == null) {
+                  if (double.tryParse(value) == null) {
                     return 'Masukkan harga yang valid';
                   }
                   return null;
@@ -298,7 +321,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Stok
               _buildSectionTitle('Stok'),
               const SizedBox(height: 8),
               CustomFormField(
@@ -318,7 +340,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Jenis Produk
               _buildSectionTitle('Jenis Produk'),
               const SizedBox(height: 8),
               CustomDropdown(
@@ -334,7 +355,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Jenis Ketahanan
               _buildSectionTitle('Jenis Ketahanan'),
               const SizedBox(height: 8),
               CustomDropdown(
@@ -350,7 +370,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 24),
               
-              // Deskripsi
               _buildSectionTitle('Deskripsi'),
               const SizedBox(height: 8),
               CustomFormField(
@@ -367,7 +386,6 @@ class _AddProductPageState extends State<AddProductPage> {
               
               const SizedBox(height: 32),
               
-              // Save Button
               SizedBox(
                 width: double.infinity,
                 height: 48,

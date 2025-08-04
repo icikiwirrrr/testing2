@@ -107,6 +107,7 @@ class _LoginPageState extends State<LoginPage> {
       child: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: AppBar(automaticallyImplyLeading: false),
           body: Container(
             margin: const EdgeInsets.symmetric(horizontal: 20),

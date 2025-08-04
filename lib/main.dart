@@ -16,11 +16,10 @@ import 'package:testing/pages/starterPage/starterPageSatu.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:testing/providers/authProvider.dart';
 import 'package:testing/providers/chatbotProvider.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:testing/providers/otherProvider.dart';
-// import 'package:cloudinary_url_gen/cloudinary.dart';
-// import 'package:cloudinary_flutter/image/cld_image.dart';
+import 'package:testing/providers/productProvider.dart'; // Tambahkan import
 import 'package:cloudinary_flutter/cloudinary_context.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
@@ -46,6 +45,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ChatbotProvider()),
         ChangeNotifierProvider(create: (_) => OtherProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ProductProvider()), 
       ],
       child: MyApp(),
     ),

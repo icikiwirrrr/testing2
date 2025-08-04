@@ -143,7 +143,7 @@ class _RegistrasiPageTigaState extends State<RegistrasiPageTiga> {
 
                     await prefs.setBool('isLoggedIn', true);
                     await prefs.setString('username', dataPengguna!.username!);
-                    await prefs.setInt('idUser', dataPengguna!.iduser!);
+                    await prefs.setInt('idUser', dataPengguna?.iduser ?? 0);
 
                     print(prefs.getString('username'));
                     print(prefs.getBool('isLoggedIn'));

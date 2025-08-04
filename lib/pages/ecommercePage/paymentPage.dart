@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:testing/models/product.dart';
+import 'package:testing/models/ecommerce.dart';
 import 'package:testing/pages/ecommercePage/widgets/paymentConfirmationDialog.dart';
 
 class PaymentPage extends StatefulWidget {

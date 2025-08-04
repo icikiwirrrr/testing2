@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/category.dart';
-import '../models/product.dart';
+import '../models/ecommerce.dart';
 
 class EcommerceProvider extends ChangeNotifier {
   int _selectedCategoryIndex = 0; 

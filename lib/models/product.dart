@@ -1,19 +1,21 @@
 class Product {
+  final String id;
   final String name;
   final String price;
   final String imageAsset;
-  final String description;
+  final String description; // Pastikan field ini ada
   final int stock;
-  final bool isHot;
+  final int idJenisProduk;
+  final int idStatusKetahanan;
 
   Product({
+    required this.id,
     required this.name,
     required this.price,
     required this.imageAsset,
     required this.description,
-    this.stock = 0,
-    this.isHot = false,
+    required this.stock,
+    required this.idJenisProduk,
+    required this.idStatusKetahanan,
   });
-
-  get id => null;
 }

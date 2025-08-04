@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:testing/widgets/roundedNavbar.dart';
 
 class ApiConfig {
-  static const String baseUrl =
-      'https://78c3036ded1f.ngrok-free.app/bangunKebun';
+  static const String baseUrl = 'http://192.168.1.95:7203/bangunKebun';
 }
 
 class NavBarConfig {

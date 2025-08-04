@@ -5,8 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:testing/models/product.dart';
 import 'package:testing/pages/productPage/addProductpage.dart';
 import 'package:testing/pages/productPage/detailProductManage.dart';
-import 'package:testing/providers/ecommerceProvider.dart';
-
+import 'package:testing/providers/productProvider.dart';
 
 class ProductPage extends StatelessWidget {
   const ProductPage({Key? key}) : super(key: key);
@@ -14,7 +13,7 @@ class ProductPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => EcommerceProvider(),
+      create: (context) => ProductProvider()..fetchProducts(),
       child: const ProductView(),
     );
   }
@@ -30,7 +29,7 @@ class ProductView extends StatelessWidget {
       systemStatusBarContrastEnforced: false,
     ));
 
-    final provider = Provider.of<EcommerceProvider>(context);
+    final provider = Provider.of<ProductProvider>(context);
     return WillPopScope(
       onWillPop: () async {
         return true;
@@ -282,8 +281,11 @@ class ProductView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: 20),
-                        Consumer<EcommerceProvider>(
+                        Consumer<ProductProvider>(
                           builder: (context, provider, child) {
+                            if (provider.filteredProducts.isEmpty) {
+                              return const Center(child: CircularProgressIndicator());
+                            }
                             return GridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
@@ -311,19 +313,12 @@ class ProductView extends StatelessWidget {
           ),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () {
-              // Navigate to AddProductPage
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => const AddProductPage(),
                 ),
-              ).then((result) {
-                // Optional: Handle result when returning from AddProductPage
-                if (result != null) {
-                  // Refresh products list if needed
-                  // provider.refreshProducts();
-                }
-              });
+              );
             },
             backgroundColor: const Color(0xFF4CAF50),
             label: const Text(
@@ -458,9 +453,10 @@ class ProductCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Image.asset(
+                      child: Image.network(
                         product.imageAsset,
                         fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
                       ),
                     ),
                   ],
@@ -505,7 +501,7 @@ class ProductCard extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      product.price,
+                      'Rp ${product.price}',
                       style: const TextStyle(
                         fontFamily: 'Montserrat',
                         fontSize: 14,

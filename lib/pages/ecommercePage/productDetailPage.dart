@@ -1,7 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:testing/models/product.dart';
+import 'package:testing/models/ecommerce.dart';
 import 'package:testing/pages/ecommercePage/orderSummaryPage.dart';
 
 class ProductDetailPage extends StatefulWidget {
